@@ -72,7 +72,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/a/macros/mediaonegroup.ch/s/AKfycbwL0X7nFiEKs-FlbLo3vGQQljDjjZDvm3hcxxWPd3NL-uesHcKgxuYLIJGxOYegTfwCWg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8JatjMiLGDLOt6tPk1bWVgjpbYUqNLrN1btIfSkQmY_mtXSOm0sZTLJY5csh0j_2x/exec";
 
     const photoInput = document.getElementById("photo");
     const preview = document.getElementById("preview");
@@ -128,17 +128,15 @@
           base64: base64
         };
 
-        const response = await fetch(SCRIPT_URL, {
+        await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           body: JSON.stringify(payload)
         });
 
-        // Avec no-cors, une réponse bloquée (401/403) a souvent response.status === 0 et type "opaque",
-        // mais si l'URL requiert une auth non satisfaite, on peut faire un test GET léger pour détecter un 401.
         const check = await fetch(SCRIPT_URL, { method: "GET", redirect: "manual" });
         if (check.status === 401 || check.status === 403 || check.type === "opaqueredirect") {
-          throw new Error("Accès refusé (401/403) : vérifie les droits de déploiement du script.");
+          throw new Error("Accès refusé (401/403)");
         }
 
         statusDiv.style.color = "#1e7e34";
@@ -147,7 +145,7 @@
         preview.style.display = "none";
       } catch (err) {
         statusDiv.style.color = "#b02a37";
-        statusDiv.textContent = "❌ L'envoi a été bloqué (401). Vérifie les permissions du script Apps Script.";
+        statusDiv.textContent = "❌ Erreur lors de l'envoi. Vérifie l'URL du script ou les droits de déploiement.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Envoyer ma photo au jury";
