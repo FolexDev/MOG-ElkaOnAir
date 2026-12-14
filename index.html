@@ -62,8 +62,8 @@
         <img id="preview" alt="Aperçu">
       </label>
 
-      <label for="remark">Une petite remarque ou légende ?</label>
-      <textarea id="remark" rows="2" placeholder="Ex. Elka a pris le contrôle du studio..."></textarea>
+      <label for="remark">Le mot d'Elka pour les 3 filles (descriptif ou message)</label>
+      <textarea id="remark" rows="2" placeholder="Ex. Salut les filles, j'ai piqué le micro de la matinale !"></textarea>
 
       <button type="submit" id="submitBtn">Envoyer ma photo au jury</button>
       <div id="status"></div>
@@ -87,7 +87,6 @@
       }
     });
 
-    // Compression légère côté navigateur pour un upload ultra-rapide sur mobile
     function compressImage(file, maxWidth = 1600, quality = 0.82) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -111,42 +110,3 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const file = photoInput.files[0];
-      if (!file) return;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Envoi en cours...";
-      statusDiv.style.color = "#6e5844";
-      statusDiv.textContent = "Compression et transfert vers le jury...";
-
-      try {
-        const base64 = await compressImage(file);
-        const payload = {
-          name: document.getElementById("name").value,
-          remark: document.getElementById("remark").value,
-          mimeType: "image/jpeg",
-          base64: base64
-        };
-
-        // mode: "no-cors" évite les blocages CORS de Google Apps Script sur GitHub Pages
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          body: JSON.stringify(payload)
-        });
-
-        statusDiv.style.color = "#1e7e34";
-        statusDiv.textContent = "✅ Photo envoyée ! Merci pour ta participation, pense à ramener Elka au stand.";
-        form.reset();
-        preview.style.display = "none";
-      } catch (err) {
-        statusDiv.style.color = "#b02a37";
-        statusDiv.textContent = "❌ Erreur lors de l'envoi. Réessaie.";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Envoyer ma photo au jury";
-      }
-    });
-  </script>
-</body>
-</html>
