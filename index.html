@@ -72,7 +72,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8JatjMiLGDLOt6tPk1bWVgjpbYUqNLrN1btIfSkQmY_mtXSOm0sZTLJY5csh0j_2x/exec";
+    const SCRIPT_URL = "COLLE_TON_URL_EXEC_ICI";
 
     const photoInput = document.getElementById("photo");
     const preview = document.getElementById("preview");
@@ -133,11 +133,6 @@
           mode: "no-cors",
           body: JSON.stringify(payload)
         });
-
-        const check = await fetch(SCRIPT_URL, { method: "GET", redirect: "manual" });
-        if (check.status === 401 || check.status === 403 || check.type === "opaqueredirect") {
-          throw new Error("Accès refusé (401/403)");
-        }
 
         statusDiv.style.color = "#1e7e34";
         statusDiv.textContent = "✅ Merci d'avoir participé. Résultat demain après délibération du jury.";
