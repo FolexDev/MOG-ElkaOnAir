@@ -110,3 +110,41 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const file = photoInput.files[0];
+      if (!file) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Envoi en cours...";
+      statusDiv.style.color = "#6e5844";
+      statusDiv.textContent = "Compression et transfert vers le jury...";
+
+      try {
+        const base64 = await compressImage(file);
+        const payload = {
+          name: document.getElementById("name").value,
+          remark: document.getElementById("remark").value,
+          mimeType: "image/jpeg",
+          base64: base64
+        };
+
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify(payload)
+        });
+
+        statusDiv.style.color = "#1e7e34";
+        statusDiv.textContent = "✅ Photo envoyée ! Elka racontera sa journée aux 3 filles demain matin. Pense à la ramener au stand !";
+        form.reset();
+        preview.style.display = "none";
+      } catch (err) {
+        statusDiv.style.color = "#b02a37";
+        statusDiv.textContent = "❌ Erreur lors de l'envoi. Réessaie.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Envoyer ma photo au jury";
+      }
+    });
+  </script>
+</body>
+</html>
